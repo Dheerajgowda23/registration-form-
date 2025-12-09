@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Registration Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-user-plus"></i> Online Registration Form</h1>
+            <p class="subtitle">Fill out the form below to register</p>
+        </div>
+
+        <div class="form-container">
+            <form id="registrationForm" method="POST" action="process.php">
+                <div class="form-section">
+                    <h2><i class="fas fa-user-circle"></i> Personal Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="fullName"><i class="fas fa-user"></i> Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="example@domain.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 (123) 456-7890">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dob"><i class="fas fa-birthday-cake"></i> Date of Birth *</label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gender"><i class="fas fa-venus-mars"></i> Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="fas fa-address-card"></i> Address Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="address"><i class="fas fa-home"></i> Street Address</label>
+                        <input type="text" id="address" name="address" placeholder="Enter your street address">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city"><i class="fas fa-city"></i> City</label>
+                            <input type="text" id="city" name="city" placeholder="Enter city">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="state"><i class="fas fa-map-marker-alt"></i> State/Province</label>
+                            <input type="text" id="state" name="state" placeholder="Enter state/province">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="zipcode"><i class="fas fa-mail-bulk"></i> ZIP/Postal Code</label>
+                            <input type="text" id="zipcode" name="zipcode" placeholder="Enter ZIP/Postal code">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="country"><i class="fas fa-globe"></i> Country</label>
+                            <select id="country" name="country">
+                                <option value="">Select Country</option>
+                                <option value="usa">United States</option>
+                                <option value="canada">Canada</option>
+                                <option value="uk">United Kingdom</option>
+                                <option value="australia">Australia</option>
+                                <option value="india">India</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="fas fa-graduation-cap"></i> Education & Preferences</h2>
+                    
+                    <div class="form-group">
+                        <label for="education"><i class="fas fa-university"></i> Highest Education</label>
+                        <select id="education" name="education">
+                            <option value="">Select Education Level</option>
+                            <option value="high-school">High School</option>
+                            <option value="bachelor">Bachelor's Degree</option>
+                            <option value="master">Master's Degree</option>
+                            <option value="phd">PhD</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-heart"></i> Interests (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests[]" value="technology"> Technology
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests[]" value="sports"> Sports
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests[]" value="music"> Music
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests[]" value="art"> Art
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests[]" value="science"> Science
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests[]" value="travel"> Travel
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments"><i class="fas fa-comment"></i> Additional Comments</label>
+                        <textarea id="comments" name="comments" rows="4" placeholder="Any additional information or comments..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            I agree to the <a href="#" class="terms-link">Terms and Conditions</a> *
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="resetBtn" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                    <button type="submit" id="submitBtn" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Submit Registration
+                    </button>
+                </div>
+
+                <div id="formMessage" class="message"></div>
+            </form>
+        </div>
+
+        <div class="footer">
+            <p><i class="fas fa-shield-alt"></i> Your information is secure and will not be shared with third parties.</p>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
